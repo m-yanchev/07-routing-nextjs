@@ -1,10 +1,19 @@
 import axios from 'axios';
 import type { AxiosInstance } from 'axios';
-import type { NewNote, Note } from '@/types/note';
+import type { NewNote, Note, NoteTag } from '@/types/note';
+
+export type Category = {
+  id: string;
+  name: string;
+  description: string;
+  createdAt: string;
+  updatedAt: string;
+};
 
 interface FetchNotesParams {
-  search: string;
-  page: number;
+  search?: string;
+  tag?: NoteTag;
+  page?: number;
 }
 
 interface FetchNotesResponse {

@@ -9,12 +9,16 @@ import SearchBox from '@/components/SearchBox/SearchBox';
 import Pagination from '@/components/Pagination/Pagination';
 import Modal from '@/components/Modal/Modal';
 import NoteForm from '@/components/NoteForm/NoteForm';
-import type { NewNote } from '@/types/note';
+import type { NewNote, NoteTag } from '@/types/note';
 import css from './NotesPage.module.css';
+
+interface NotesClientProps {
+  tag?: NoteTag;
+}
 
 const DEBOUNCE_DELAY = 500;
 
-const NotesClient = () => {
+const NotesClient = ({ tag }: NotesClientProps) => {
   const queryClient = useQueryClient();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,10 +26,10 @@ const NotesClient = () => {
   const [page, setPage] = useState(1);
 
   const { data, isError, isLoading } = useQuery({
-    queryKey: ['notes', search, page],
+    queryKey: ['notes', tag, search, page],
     queryFn: ({ queryKey }) => {
-      const [, search, page] = queryKey as ['notes', string, number];
-      return fetchNotes({ search, page });
+      const [, tag, search, page] = queryKey as ['notes', NoteTag, string, number];
+      return fetchNotes({ tag, search, page });
     },
     placeholderData: keepPreviousData,
   });
